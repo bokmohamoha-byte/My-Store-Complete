@@ -1,9 +1,0 @@
-/root/my-store-project/supermarket-pos-source/Domain/bin/Debug/net8.0/SupermarketPos.Domain.deps.json
-/root/my-store-project/supermarket-pos-source/Domain/bin/Debug/net8.0/SupermarketPos.Domain.dll
-/root/my-store-project/supermarket-pos-source/Domain/bin/Debug/net8.0/SupermarketPos.Domain.pdb
-/root/my-store-project/supermarket-pos-source/Domain/obj/Debug/net8.0/SupermarketPos.Domain.GeneratedMSBuildEditorConfig.editorconfig
-/root/my-store-project/supermarket-pos-source/Domain/obj/Debug/net8.0/SupermarketPos.Domain.csproj.CoreCompileInputs.cache
-/root/my-store-project/supermarket-pos-source/Domain/obj/Debug/net8.0/SupermarketPos.Domain.dll
-/root/my-store-project/supermarket-pos-source/Domain/obj/Debug/net8.0/refint/SupermarketPos.Domain.dll
-/root/my-store-project/supermarket-pos-source/Domain/obj/Debug/net8.0/SupermarketPos.Domain.pdb
-/root/my-store-project/supermarket-pos-source/Domain/obj/Debug/net8.0/ref/SupermarketPos.Domain.dll
