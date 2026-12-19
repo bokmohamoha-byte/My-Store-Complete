@@ -1,0 +1,73 @@
+<UserControl x:Class="SupermarketPos.Wpf.Views.ReportsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:loc="clr-namespace:SupermarketPos.Wpf.Localization" Background="{StaticResource BgBrush}" xmlns:views="clr-namespace:SupermarketPos.Wpf.Views">
+  <Grid Margin="24">
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="420" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <DockPanel Grid.Column="0" Margin="0,0,20,0">
+      <TextBlock Style="{StaticResource H1}" DockPanel.Dock="Top" Margin="0,0,0,18" Text="{loc:T Reports_Title}" />
+      <Border Style="{StaticResource Card}" DockPanel.Dock="Top" Margin="0,0,0,16">
+        <StackPanel>
+          <TextBlock Style="{StaticResource Muted}" Margin="0,0,0,6" Text="{loc:T Reports_Day}" />
+          <DatePicker Margin="0,0,0,12" SelectedDate="{Binding SelectedDay}" />
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Style="{StaticResource GhostButton}" Margin="0,0,6,0" Content="{loc:T Reports_XReport}" Command="{Binding GenerateXCommand}" />
+            <Button Grid.Column="1" Style="{StaticResource PrimaryButton}" Margin="6,0,0,0" Content="{loc:T Reports_ZReport}" Command="{Binding GenerateZCommand}" />
+          </Grid>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Card}" Visibility="{Binding HasReport, Converter={StaticResource BoolToVis}}">
+        <StackPanel>
+          <TextBlock Style="{StaticResource H1}" FontSize="20" Margin="0,0,0,12" Text="{Binding ReportTitle}" />
+          <Grid Margin="0,2">
+            <TextBlock Style="{StaticResource Muted}" HorizontalAlignment="Left" Text="{loc:T Reports_SaleCount}" />
+            <TextBlock HorizontalAlignment="Right" FontFamily="{StaticResource MonoFont}" Text="{Binding SaleCountText}" />
+          </Grid>
+          <Grid Margin="0,2">
+            <TextBlock HorizontalAlignment="Left" Text="{loc:T Reports_Gross}" />
+            <TextBlock HorizontalAlignment="Right" Style="{StaticResource Money}" Text="{Binding GrossText}" />
+          </Grid>
+          <Separator Margin="0,12" Background="{StaticResource BorderBrush}" />
+          <Grid Margin="0,2">
+            <TextBlock HorizontalAlignment="Left" Text="{loc:T Reports_CashTotal}" />
+            <TextBlock HorizontalAlignment="Right" FontFamily="{StaticResource MonoFont}" Text="{Binding CashText}" />
+          </Grid>
+          <Button Style="{StaticResource GhostButton}" Margin="0,18,0,0" Content="{loc:T Reports_ExportPdf}" Command="{Binding ExportReportCommand}" />
+        </StackPanel>
+      </Border>
+    </DockPanel>
+    <DockPanel Grid.Column="1">
+      <Border Style="{StaticResource Card}" DockPanel.Dock="Top" Margin="0,0,0,16" Padding="16">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+          </Grid.ColumnDefinitions>
+          <TextBlock Grid.Column="0" Style="{StaticResource H1}" FontSize="18" VerticalAlignment="Center" Margin="0,0,18,0" Text="{loc:T Reports_History}" />
+          <DatePicker Grid.Column="1" Width="130" Margin="0,0,8,0" SelectedDate="{Binding HistoryFrom}" />
+          <DatePicker Grid.Column="2" Width="130" Margin="0,0,8,0" SelectedDate="{Binding HistoryTo}" />
+          <Button Grid.Column="3" Style="{StaticResource GhostButton}" Content="{loc:T Reports_Generate}" Command="{Binding LoadHistoryCommand}" />
+          <Button Grid.Column="5" Style="{StaticResource PrimaryButton}" Content="{loc:T Reports_OpenReceipt}" Command="{Binding OpenReceiptCommand}" />
+        </Grid>
+      </Border>
+      <Border Style="{StaticResource Card}" Padding="6">
+        <DataGrid SelectionMode="Single" ItemsSource="{Binding History}" SelectedItem="{Binding SelectedSale}">
+          <DataGrid.Columns>
+            <DataGridTextColumn Width="140" IsReadOnly="True" Header="{loc:T Reports_ReceiptNo}" Binding="{Binding ReceiptNo}" />
+            <DataGridTextColumn Width="160" IsReadOnly="True" Header="{loc:T Reports_Date}" Binding="{Binding DateText}" />
+            <DataGridTextColumn Width="*" IsReadOnly="True" Header="{loc:T Reports_Cashier}" Binding="{Binding Cashier}" />
+            <DataGridTextColumn Width="130" IsReadOnly="True" ElementStyle="{StaticResource Money}" Header="{loc:T Pos_Total}" Binding="{Binding TotalText}" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Border>
+    </DockPanel>
+  </Grid>
+</UserControl>

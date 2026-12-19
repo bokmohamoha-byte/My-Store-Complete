@@ -1,0 +1,55 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore solution
+        run: dotnet restore SupermarketPos.sln
+
+      - name: Publish WPF application
+        run: >
+          dotnet publish Wpf/SupermarketPos.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --output publish/App
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=embedded
+
+      - name: Publish LAN host
+        run: >
+          dotnet publish LanHost/SupermarketPos.LanHost.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --output publish/LanHost
+
+      - name: Copy host beside application
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force publish/App/LanHost | Out-Null
+          Copy-Item publish/LanHost/* publish/App/LanHost -Recurse -Force
+          Copy-Item README.txt publish/App/README.txt -Force
+
+      - name: Upload Windows package
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyStore-Windows-x64
+          path: publish/App
+          if-no-files-found: error

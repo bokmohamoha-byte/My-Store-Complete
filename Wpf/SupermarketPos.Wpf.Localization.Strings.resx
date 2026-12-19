@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Pos_NotFound" xml:space="preserve"><value>المنتج غير موجود</value></data>
+  <data name="Products_Restock" xml:space="preserve"><value>إضافة مخزون</value></data>
+  <data name="Pos_Tendered" xml:space="preserve"><value>المبلغ المستلم</value></data>
+  <data name="Pos_LineTotal" xml:space="preserve"><value>المجموع</value></data>
+  <data name="Reports_Gross" xml:space="preserve"><value>إجمالي المبيعات</value></data>
+  <data name="Reports_Title" xml:space="preserve"><value>المبيعات والتقارير</value></data>
+  <data name="Pos_LineDiscount" xml:space="preserve"><value>خصم السطر</value></data>
+  <data name="Pos_Total" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="Pos_Clear" xml:space="preserve"><value>مسح (F4)</value></data>
+  <data name="Pos_Empty" xml:space="preserve"><value>السلة فارغة</value></data>
+  <data name="Pos_Apply" xml:space="preserve"><value>تطبيق</value></data>
+  <data name="Pos_ScanPrompt" xml:space="preserve"><value>امسح الباركود أو ابحث باسم المنتج…</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Settings_AutoOpenDrawer" xml:space="preserve"><value>فتح الدرج تلقائياً بعد البيع النقدي</value></data>
+  <data name="Pos_CartDiscount" xml:space="preserve"><value>خصم السلة</value></data>
+  <data name="Nav_Products" xml:space="preserve"><value>المنتجات</value></data>
+  <data name="Login_Username" xml:space="preserve"><value>اسم المستخدم</value></data>
+  <data name="Reports_ExportPdf" xml:space="preserve"><value>تصدير PDF</value></data>
+  <data name="Nav_Reports" xml:space="preserve"><value>التقارير</value></data>
+  <data name="Dashboard_GoodDay" xml:space="preserve"><value>نهاركم سعيد</value></data>
+  <data name="Products_Barcode" xml:space="preserve"><value>الباركود</value></data>
+  <data name="Nav_Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Msg_ReceiptSaved" xml:space="preserve"><value>تم حفظ الإيصال بصيغة PDF.</value></data>
+  <data name="Nav_Pos" xml:space="preserve"><value>نقطة البيع</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Reports_SaleCount" xml:space="preserve"><value>عدد المبيعات</value></data>
+  <data name="Dashboard_GoodMorning" xml:space="preserve"><value>صباح الخير</value></data>
+  <data name="Products_Price" xml:space="preserve"><value>السعر النهائي (دج)</value></data>
+  <data name="Products_Piece" xml:space="preserve"><value>قطعة</value></data>
+  <data name="Products_Stock" xml:space="preserve"><value>المخزون</value></data>
+  <data name="Products_Title" xml:space="preserve"><value>المنتجات والمخزون</value></data>
+  <data name="Pos_Sell" xml:space="preserve"><value>بيع</value></data>
+  <data name="Pos_Cash" xml:space="preserve"><value>دفع نقدي (F2)</value></data>
+  <data name="Pos_Cart" xml:space="preserve"><value>السلة</value></data>
+  <data name="Login_Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Reports_ReceiptNo" xml:space="preserve"><value>رقم الإيصال</value></data>
+  <data name="Pos_DiscountPercent" xml:space="preserve"><value>نسبة %</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Products_Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Reports_CashTotal" xml:space="preserve"><value>إجمالي النقد</value></data>
+  <data name="Pos_OpenDrawer" xml:space="preserve"><value>فتح درج النقود</value></data>
+  <data name="Dashboard_GoodEvening" xml:space="preserve"><value>مساء الخير</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>تم حفظ الإعدادات.</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Dashboard_Catalog" xml:space="preserve"><value>الكتالوج</value></data>
+  <data name="Pos_ItemCount" xml:space="preserve"><value>عدد المنتجات</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>خطأ</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Msg_SaleComplete" xml:space="preserve"><value>تمت عملية البيع. رقم الإيصال: {0}</value></data>
+  <data name="Dashboard_Categories" xml:space="preserve"><value>🗂  الفئات</value></data>
+  <data name="Pos_Pay" xml:space="preserve"><value>تأكيد البيع</value></data>
+  <data name="Pos_Qty" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Login_Title" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Reports_Cashier" xml:space="preserve"><value>الكاشير</value></data>
+  <data name="Pos_UnitPrice" xml:space="preserve"><value>سعر الوحدة</value></data>
+  <data name="Login_Button" xml:space="preserve"><value>دخول</value></data>
+  <data name="Reports_ZReport" xml:space="preserve"><value>تقرير Z</value></data>
+  <data name="Settings_LowStockThreshold" xml:space="preserve"><value>حد المخزون المنخفض</value></data>
+  <data name="Msg_PrintReceipt" xml:space="preserve"><value>طباعة / حفظ الإيصال</value></data>
+  <data name="Dashboard_TotalProducts" xml:space="preserve"><value>📦  إجمالي المنتجات</value></data>
+  <data name="Products_ChooseImage" xml:space="preserve"><value>اختيار صورة</value></data>
+  <data name="Pos_Product" xml:space="preserve"><value>المنتج</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Reports_Day" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Products_InStock" xml:space="preserve"><value>متوفر</value></data>
+  <data name="Pos_Remove" xml:space="preserve"><value>حذف</value></data>
+  <data name="Reports_Date" xml:space="preserve"><value>التاريخ</value></data>
+  <data name="Products_Kilogram" xml:space="preserve"><value>كيلوغرام</value></data>
+  <data name="Dashboard_LowStock" xml:space="preserve"><value>⚠  مخزون منخفض</value></data>
+  <data name="Products_ShelfLabels" xml:space="preserve"><value>ملصقات الأرفف (PDF)</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>لوحة المعلومات</value></data>
+  <data name="Pos_FinalPriceNote" xml:space="preserve"><value>السعر المدخل هو السعر النهائي الذي يدفعه الزبون.</value></data>
+  <data name="Products_LowStockOnly" xml:space="preserve"><value>المخزون المنخفض فقط</value></data>
+  <data name="Products_Category" xml:space="preserve"><value>الفئة</value></data>
+  <data name="Pos_Change" xml:space="preserve"><value>الباقي</value></data>
+  <data name="Dashboard_CashSales" xml:space="preserve"><value>💵  مبيعات نقدية اليوم</value></data>
+  <data name="Dashboard_Revenue" xml:space="preserve"><value>💰  إيرادات اليوم</value></data>
+  <data name="Settings_StoreName" xml:space="preserve"><value>اسم المتجر</value></data>
+  <data name="Dashboard_Today" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Dashboard_Sales" xml:space="preserve"><value>🧾  مبيعات اليوم</value></data>
+  <data name="Reports_Generate" xml:space="preserve"><value>إنشاء</value></data>
+  <data name="Common_Success" xml:space="preserve"><value>نجاح</value></data>
+  <data name="Pos_SellPrint" xml:space="preserve"><value>بيع وطباعة</value></data>
+  <data name="Products_New" xml:space="preserve"><value>منتج جديد</value></data>
+  <data name="Settings_StoreAddressHint" xml:space="preserve"><value>أدخل المعلومات التي تريد ظهورها في الإيصال، كل معلومة في سطر.</value></data>
+  <data name="Products_Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Products_Unit" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="Products_LowStock" xml:space="preserve"><value>مخزون منخفض</value></data>
+  <data name="Reports_History" xml:space="preserve"><value>سجل المبيعات</value></data>
+  <data name="Settings_StoreAddress" xml:space="preserve"><value>العنوان ورقم الهاتف ومعلومات المتجر</value></data>
+  <data name="Reports_XReport" xml:space="preserve"><value>تقرير X</value></data>
+  <data name="Pos_DiscountAmount" xml:space="preserve"><value>المبلغ دج</value></data>
+  <data name="App_Title" xml:space="preserve"><value>My Store</value></data>
+  <data name="Reports_OpenReceipt" xml:space="preserve"><value>فتح الإيصال</value></data>
+</root>

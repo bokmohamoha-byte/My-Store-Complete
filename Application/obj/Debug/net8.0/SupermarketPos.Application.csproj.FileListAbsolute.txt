@@ -1,0 +1,13 @@
+/root/my-store-project/supermarket-pos-source/Application/bin/Debug/net8.0/SupermarketPos.Application.deps.json
+/root/my-store-project/supermarket-pos-source/Application/bin/Debug/net8.0/SupermarketPos.Application.dll
+/root/my-store-project/supermarket-pos-source/Application/bin/Debug/net8.0/SupermarketPos.Application.pdb
+/root/my-store-project/supermarket-pos-source/Application/bin/Debug/net8.0/SupermarketPos.Domain.dll
+/root/my-store-project/supermarket-pos-source/Application/bin/Debug/net8.0/SupermarketPos.Domain.pdb
+/root/my-store-project/supermarket-pos-source/Application/obj/Debug/net8.0/SupermarketPos.Application.csproj.AssemblyReference.cache
+/root/my-store-project/supermarket-pos-source/Application/obj/Debug/net8.0/SupermarketPos.Application.GeneratedMSBuildEditorConfig.editorconfig
+/root/my-store-project/supermarket-pos-source/Application/obj/Debug/net8.0/SupermarketPos.Application.csproj.CoreCompileInputs.cache
+/root/my-store-project/supermarket-pos-source/Application/obj/Debug/net8.0/SupermarketPos.Application.dll
+/root/my-store-project/supermarket-pos-source/Application/obj/Debug/net8.0/refint/SupermarketPos.Application.dll
+/root/my-store-project/supermarket-pos-source/Application/obj/Debug/net8.0/SupermarketPos.Application.pdb
+/root/my-store-project/supermarket-pos-source/Application/obj/Debug/net8.0/ref/SupermarketPos.Application.dll
+/root/my-store-project/supermarket-pos-source/Application/obj/Debug/net8.0/SupermarketPos.Application.csproj.CopyComplete

@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "m/6UHKE+ymtnhXCnI+5skAMxsTqNvumpjMEIrJXEAZ4=",
+  "Source": "SupermarketPos.LanHost",
+  "BasePath": "_content/SupermarketPos.LanHost",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

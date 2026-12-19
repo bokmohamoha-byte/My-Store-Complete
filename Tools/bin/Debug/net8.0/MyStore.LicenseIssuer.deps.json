@@ -1,0 +1,36 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "MyStore.LicenseIssuer/1.0.0": {
+        "dependencies": {
+          "MyStore.Licensing": "1.0.0"
+        },
+        "runtime": {
+          "MyStore.LicenseIssuer.dll": {}
+        }
+      },
+      "MyStore.Licensing/1.0.0": {
+        "runtime": {
+          "MyStore.Licensing.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "MyStore.LicenseIssuer/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "MyStore.Licensing/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

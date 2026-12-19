@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>MyStore</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Licensing\MyStore.Licensing.csproj" />
+    <ProjectReference Include="..\Application\SupermarketPos.Application.csproj" />
+    <ProjectReference Include="..\Domain\SupermarketPos.Domain.csproj" />
+    <ProjectReference Include="..\Infrastructure\SupermarketPos.Infrastructure.csproj" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="SupermarketPos.Wpf\App.xaml" Generator="MSBuild:Compile" />
+    <Page Remove="SupermarketPos.Wpf\App.xaml" />
+    <Resource Include="Assets\*.*" />
+    <Resource Include="app.ico" />
+  </ItemGroup>
+  <Target Name="DisableCommunityToolkitGeneratorsForRecoveredSources" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" Condition="'%(Analyzer.Filename)' == 'CommunityToolkit.Mvvm.SourceGenerators'" />
+    </ItemGroup>
+  </Target>
+</Project>

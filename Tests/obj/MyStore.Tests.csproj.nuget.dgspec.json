@@ -1,0 +1,390 @@
+{
+  "format": 1,
+  "restore": {
+    "/root/my-store-project/supermarket-pos-source/Tests/MyStore.Tests.csproj": {}
+  },
+  "projects": {
+    "/root/my-store-project/supermarket-pos-source/Application/SupermarketPos.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/root/my-store-project/supermarket-pos-source/Application/SupermarketPos.Application.csproj",
+        "projectName": "SupermarketPos.Application",
+        "projectPath": "/root/my-store-project/supermarket-pos-source/Application/SupermarketPos.Application.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/root/my-store-project/supermarket-pos-source/Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/root/my-store-project/supermarket-pos-source/Domain/SupermarketPos.Domain.csproj": {
+                "projectPath": "/root/my-store-project/supermarket-pos-source/Domain/SupermarketPos.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.2.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.134/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/root/my-store-project/supermarket-pos-source/Domain/SupermarketPos.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/root/my-store-project/supermarket-pos-source/Domain/SupermarketPos.Domain.csproj",
+        "projectName": "SupermarketPos.Domain",
+        "projectPath": "/root/my-store-project/supermarket-pos-source/Domain/SupermarketPos.Domain.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/root/my-store-project/supermarket-pos-source/Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.134/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/root/my-store-project/supermarket-pos-source/Infrastructure/SupermarketPos.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/root/my-store-project/supermarket-pos-source/Infrastructure/SupermarketPos.Infrastructure.csproj",
+        "projectName": "SupermarketPos.Infrastructure",
+        "projectPath": "/root/my-store-project/supermarket-pos-source/Infrastructure/SupermarketPos.Infrastructure.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/root/my-store-project/supermarket-pos-source/Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/root/my-store-project/supermarket-pos-source/Application/SupermarketPos.Application.csproj": {
+                "projectPath": "/root/my-store-project/supermarket-pos-source/Application/SupermarketPos.Application.csproj"
+              },
+              "/root/my-store-project/supermarket-pos-source/Domain/SupermarketPos.Domain.csproj": {
+                "projectPath": "/root/my-store-project/supermarket-pos-source/Domain/SupermarketPos.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.*, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.*, )"
+            },
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.*, )"
+            },
+            "QuestPDF": {
+              "target": "Package",
+              "version": "[2026.6.0, )"
+            },
+            "SkiaSharp": {
+              "target": "Package",
+              "version": "[3.119.4, )"
+            },
+            "ZXing.Net": {
+              "target": "Package",
+              "version": "[0.16.11, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.134/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/root/my-store-project/supermarket-pos-source/LanHost/SupermarketPos.LanHost.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/root/my-store-project/supermarket-pos-source/LanHost/SupermarketPos.LanHost.csproj",
+        "projectName": "SupermarketPos.LanHost",
+        "projectPath": "/root/my-store-project/supermarket-pos-source/LanHost/SupermarketPos.LanHost.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/root/my-store-project/supermarket-pos-source/LanHost/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/root/my-store-project/supermarket-pos-source/Application/SupermarketPos.Application.csproj": {
+                "projectPath": "/root/my-store-project/supermarket-pos-source/Application/SupermarketPos.Application.csproj"
+              },
+              "/root/my-store-project/supermarket-pos-source/Domain/SupermarketPos.Domain.csproj": {
+                "projectPath": "/root/my-store-project/supermarket-pos-source/Domain/SupermarketPos.Domain.csproj"
+              },
+              "/root/my-store-project/supermarket-pos-source/Infrastructure/SupermarketPos.Infrastructure.csproj": {
+                "projectPath": "/root/my-store-project/supermarket-pos-source/Infrastructure/SupermarketPos.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.134/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/root/my-store-project/supermarket-pos-source/Licensing/MyStore.Licensing.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/root/my-store-project/supermarket-pos-source/Licensing/MyStore.Licensing.csproj",
+        "projectName": "MyStore.Licensing",
+        "projectPath": "/root/my-store-project/supermarket-pos-source/Licensing/MyStore.Licensing.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/root/my-store-project/supermarket-pos-source/Licensing/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.134/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/root/my-store-project/supermarket-pos-source/Tests/MyStore.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/root/my-store-project/supermarket-pos-source/Tests/MyStore.Tests.csproj",
+        "projectName": "MyStore.Tests",
+        "projectPath": "/root/my-store-project/supermarket-pos-source/Tests/MyStore.Tests.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/root/my-store-project/supermarket-pos-source/Tests/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/root/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "/root/my-store-project/supermarket-pos-source/LanHost/SupermarketPos.LanHost.csproj": {
+                "projectPath": "/root/my-store-project/supermarket-pos-source/LanHost/SupermarketPos.LanHost.csproj"
+              },
+              "/root/my-store-project/supermarket-pos-source/Licensing/MyStore.Licensing.csproj": {
+                "projectPath": "/root/my-store-project/supermarket-pos-source/Licensing/MyStore.Licensing.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/lib/dotnet/sdk/8.0.134/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "uhXsczHKceStmxiYL4qItrXNYwfyfNSMNM6CzMgs2imhhnLKm9zoDdUyy4zHq2QtFjKIATsE5aNflgt+gPP4hg==",
+  "success": true,
+  "projectFilePath": "/root/my-store-project/supermarket-pos-source/Tools/MyStore.LicenseIssuer.csproj",
+  "expectedPackageFiles": [
+    "/root/.nuget/packages/microsoft.windowsdesktop.app.ref/8.0.34/microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512"
+  ],
+  "logs": []
+}

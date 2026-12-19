@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Pos_NotFound" xml:space="preserve"><value>Produit introuvable</value></data>
+  <data name="Products_Restock" xml:space="preserve"><value>Approvisionner</value></data>
+  <data name="Pos_Tendered" xml:space="preserve"><value>Montant reçu</value></data>
+  <data name="Pos_LineTotal" xml:space="preserve"><value>Total</value></data>
+  <data name="Reports_Gross" xml:space="preserve"><value>Total des ventes</value></data>
+  <data name="Reports_Title" xml:space="preserve"><value>Ventes &amp; Rapports</value></data>
+  <data name="Pos_LineDiscount" xml:space="preserve"><value>Remise de ligne</value></data>
+  <data name="Pos_Total" xml:space="preserve"><value>TOTAL</value></data>
+  <data name="Pos_Clear" xml:space="preserve"><value>Effacer (F4)</value></data>
+  <data name="Pos_Empty" xml:space="preserve"><value>Panier vide</value></data>
+  <data name="Pos_Apply" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="Pos_ScanPrompt" xml:space="preserve"><value>Scanner un code-barres ou rechercher un produit…</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="Settings_AutoOpenDrawer" xml:space="preserve"><value>Ouvrir le tiroir après une vente en espèces</value></data>
+  <data name="Pos_CartDiscount" xml:space="preserve"><value>Remise du panier</value></data>
+  <data name="Nav_Products" xml:space="preserve"><value>Produits</value></data>
+  <data name="Login_Username" xml:space="preserve"><value>Nom d’utilisateur</value></data>
+  <data name="Reports_ExportPdf" xml:space="preserve"><value>Exporter PDF</value></data>
+  <data name="Nav_Reports" xml:space="preserve"><value>Rapports</value></data>
+  <data name="Dashboard_GoodDay" xml:space="preserve"><value>Bonne journée</value></data>
+  <data name="Products_Barcode" xml:space="preserve"><value>Code-barres</value></data>
+  <data name="Nav_Logout" xml:space="preserve"><value>Déconnexion</value></data>
+  <data name="Msg_ReceiptSaved" xml:space="preserve"><value>Reçu enregistré en PDF.</value></data>
+  <data name="Nav_Pos" xml:space="preserve"><value>Caisse</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="Reports_SaleCount" xml:space="preserve"><value>Nombre de ventes</value></data>
+  <data name="Dashboard_GoodMorning" xml:space="preserve"><value>Bonjour</value></data>
+  <data name="Products_Price" xml:space="preserve"><value>Prix final (DZD)</value></data>
+  <data name="Products_Piece" xml:space="preserve"><value>Pièce</value></data>
+  <data name="Products_Stock" xml:space="preserve"><value>Stock</value></data>
+  <data name="Products_Title" xml:space="preserve"><value>Produits &amp; Stock</value></data>
+  <data name="Pos_Sell" xml:space="preserve"><value>Vendre</value></data>
+  <data name="Pos_Cash" xml:space="preserve"><value>Espèces (F2)</value></data>
+  <data name="Pos_Cart" xml:space="preserve"><value>Panier</value></data>
+  <data name="Login_Password" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="Reports_ReceiptNo" xml:space="preserve"><value>N° reçu</value></data>
+  <data name="Pos_DiscountPercent" xml:space="preserve"><value>Pourcentage %</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Common_Edit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Products_Status" xml:space="preserve"><value>Statut</value></data>
+  <data name="Reports_CashTotal" xml:space="preserve"><value>Total espèces</value></data>
+  <data name="Pos_OpenDrawer" xml:space="preserve"><value>Ouvrir le tiroir-caisse</value></data>
+  <data name="Dashboard_GoodEvening" xml:space="preserve"><value>Bonsoir</value></data>
+  <data name="Settings_Saved" xml:space="preserve"><value>Paramètres enregistrés.</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Dashboard_Catalog" xml:space="preserve"><value>Catalogue</value></data>
+  <data name="Pos_ItemCount" xml:space="preserve"><value>Nombre d’articles</value></data>
+  <data name="Common_Error" xml:space="preserve"><value>Erreur</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="Msg_SaleComplete" xml:space="preserve"><value>Vente terminée. N° du reçu : {0}</value></data>
+  <data name="Dashboard_Categories" xml:space="preserve"><value>🗂  Catégories</value></data>
+  <data name="Pos_Pay" xml:space="preserve"><value>Confirmer la vente</value></data>
+  <data name="Pos_Qty" xml:space="preserve"><value>Qté</value></data>
+  <data name="Login_Title" xml:space="preserve"><value>Connexion</value></data>
+  <data name="Reports_Cashier" xml:space="preserve"><value>Caissier</value></data>
+  <data name="Pos_UnitPrice" xml:space="preserve"><value>Prix unitaire</value></data>
+  <data name="Login_Button" xml:space="preserve"><value>Se connecter</value></data>
+  <data name="Reports_ZReport" xml:space="preserve"><value>Rapport Z</value></data>
+  <data name="Settings_LowStockThreshold" xml:space="preserve"><value>Seuil de stock faible</value></data>
+  <data name="Msg_PrintReceipt" xml:space="preserve"><value>Imprimer / enregistrer le reçu</value></data>
+  <data name="Dashboard_TotalProducts" xml:space="preserve"><value>📦  Total produits</value></data>
+  <data name="Products_ChooseImage" xml:space="preserve"><value>Choisir une image</value></data>
+  <data name="Pos_Product" xml:space="preserve"><value>Produit</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="Reports_Day" xml:space="preserve"><value>Jour</value></data>
+  <data name="Products_InStock" xml:space="preserve"><value>En stock</value></data>
+  <data name="Pos_Remove" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="Reports_Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Products_Kilogram" xml:space="preserve"><value>Kilogramme</value></data>
+  <data name="Dashboard_LowStock" xml:space="preserve"><value>⚠  Stock faible</value></data>
+  <data name="Products_ShelfLabels" xml:space="preserve"><value>Étiquettes (PDF)</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Tableau de bord</value></data>
+  <data name="Pos_FinalPriceNote" xml:space="preserve"><value>Le prix saisi est le montant final payé par le client.</value></data>
+  <data name="Products_LowStockOnly" xml:space="preserve"><value>Stock faible uniquement</value></data>
+  <data name="Products_Category" xml:space="preserve"><value>Catégorie</value></data>
+  <data name="Pos_Change" xml:space="preserve"><value>Monnaie</value></data>
+  <data name="Dashboard_CashSales" xml:space="preserve"><value>💵  Ventes en espèces aujourd’hui</value></data>
+  <data name="Dashboard_Revenue" xml:space="preserve"><value>💰  Chiffre d’affaires</value></data>
+  <data name="Settings_StoreName" xml:space="preserve"><value>Nom du magasin</value></data>
+  <data name="Dashboard_Today" xml:space="preserve"><value>Aujourd’hui</value></data>
+  <data name="Dashboard_Sales" xml:space="preserve"><value>🧾  Ventes du jour</value></data>
+  <data name="Reports_Generate" xml:space="preserve"><value>Générer</value></data>
+  <data name="Common_Success" xml:space="preserve"><value>Succès</value></data>
+  <data name="Pos_SellPrint" xml:space="preserve"><value>Vendre &amp; imprimer</value></data>
+  <data name="Products_New" xml:space="preserve"><value>Nouveau produit</value></data>
+  <data name="Settings_StoreAddressHint" xml:space="preserve"><value>Saisissez les informations à afficher sur le reçu, une par ligne.</value></data>
+  <data name="Products_Name" xml:space="preserve"><value>Nom</value></data>
+  <data name="Products_Unit" xml:space="preserve"><value>Unité</value></data>
+  <data name="Products_LowStock" xml:space="preserve"><value>Stock faible</value></data>
+  <data name="Reports_History" xml:space="preserve"><value>Historique des ventes</value></data>
+  <data name="Settings_StoreAddress" xml:space="preserve"><value>Adresse, téléphone et informations du magasin</value></data>
+  <data name="Reports_XReport" xml:space="preserve"><value>Rapport X</value></data>
+  <data name="Pos_DiscountAmount" xml:space="preserve"><value>Montant DZD</value></data>
+  <data name="App_Title" xml:space="preserve"><value>My Store</value></data>
+  <data name="Reports_OpenReceipt" xml:space="preserve"><value>Ouvrir le reçu</value></data>
+</root>
