@@ -28,8 +28,8 @@ jobs:
           --runtime win-x64
           --self-contained true
           --output publish/App
-          -p:PublishSingleFile=true
-          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:PublishSingleFile=false
+          -p:IncludeNativeLibrariesForSelfExtract=false
           -p:DebugType=embedded
 
       - name: Publish LAN host
@@ -47,9 +47,16 @@ jobs:
           Copy-Item publish/LanHost/* publish/App/LanHost -Recurse -Force
           Copy-Item README.txt publish/App/README.txt -Force
 
+      - name: Create portable package
+        shell: pwsh
+        run: |
+          Compress-Archive -Path publish/App/* -DestinationPath publish/MyStore-Windows-x64.zip -CompressionLevel Optimal
+
       - name: Upload Windows package
         uses: actions/upload-artifact@v4
         with:
           name: MyStore-Windows-x64
-          path: publish/App
+          path: |
+            publish/App
+            publish/MyStore-Windows-x64.zip
           if-no-files-found: error
