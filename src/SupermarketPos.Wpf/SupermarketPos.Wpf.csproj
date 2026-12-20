@@ -24,6 +24,7 @@
     <ProjectReference Include="..\SupermarketPos.Application\SupermarketPos.Application.csproj" />
     <ProjectReference Include="..\SupermarketPos.Domain\SupermarketPos.Domain.csproj" />
     <ProjectReference Include="..\SupermarketPos.Infrastructure\SupermarketPos.Infrastructure.csproj" />
+    <ProjectReference Include="..\MyStore.Licensing\MyStore.Licensing.csproj" />
   </ItemGroup>
 
   <ItemGroup>

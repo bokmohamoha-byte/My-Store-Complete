@@ -2,8 +2,10 @@ using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
+using SupermarketPos.Application.Abstractions;
 using SupermarketPos.Infrastructure;
 using SupermarketPos.Wpf.Localization;
+using SupermarketPos.Wpf.Common;
 using SupermarketPos.Wpf.ViewModels;
 
 namespace SupermarketPos.Wpf;
@@ -12,6 +14,8 @@ public partial class App : System.Windows.Application
 {
     private IServiceProvider _provider = null!;
     private IServiceScope _scope = null!;
+    private CancellationTokenSource? _snapshotCancellation;
+    private Task? _snapshotTask;
 
     protected override async void OnStartup(StartupEventArgs e)
     {
@@ -23,8 +27,44 @@ public partial class App : System.Windows.Application
         {
             base.OnStartup(e);
 
+            WriteStartupLog("Checking offline activation.");
+            if (!LicenseStore.IsActivated())
+            {
+                var activationWindow = new LicenseActivationWindow();
+                if (activationWindow.ShowDialog() != true)
+                {
+                    WriteStartupLog("Activation window closed without activation.");
+                    Shutdown(2);
+                    return;
+                }
+            }
+
             var services = new ServiceCollection();
             services.AddPos();
+            string? hostUrl = Environment.GetEnvironmentVariable("POS_HOST_URL");
+            string? hostToken = Environment.GetEnvironmentVariable("POS_HOST_TOKEN");
+            if (!string.IsNullOrWhiteSpace(hostUrl) || !string.IsNullOrWhiteSpace(hostToken))
+            {
+                if (string.IsNullOrWhiteSpace(hostUrl) || string.IsNullOrWhiteSpace(hostToken))
+                {
+                    throw new InvalidOperationException("Both POS_HOST_URL and POS_HOST_TOKEN must be configured for LAN client mode.");
+                }
+
+                string backupPath = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                    "MyStore",
+                    "host-backup.db");
+                string? backupToken = Environment.GetEnvironmentVariable("POS_BACKUP_TOKEN");
+                services.AddSingleton<ILanPosClient>(_ => new LanPosHttpClient(hostUrl, hostToken, backupToken));
+                if (!string.IsNullOrWhiteSpace(backupToken))
+                {
+                    services.AddSingleton(provider => new LanSnapshotWorker(
+                        provider.GetRequiredService<ILanPosClient>(),
+                        backupPath));
+                    services.AddSingleton<LanHostPromotionService>();
+                }
+            }
+
             RegisterViewModels(services);
 
             var root = services.BuildServiceProvider();
@@ -37,6 +77,13 @@ public partial class App : System.Windows.Application
             var settings = _provider.GetRequiredService<SupermarketPos.Application.Abstractions.ISettingsRepository>();
             var current = await settings.GetAsync();
             LocalizationManager.Instance.SetLanguage(current.Language);
+
+            LanSnapshotWorker? snapshotWorker = _provider.GetService<LanSnapshotWorker>();
+            if (snapshotWorker is not null)
+            {
+                _snapshotCancellation = new CancellationTokenSource();
+                _snapshotTask = snapshotWorker.RunAsync(_snapshotCancellation.Token);
+            }
 
             var window = _provider.GetRequiredService<MainWindow>();
             window.DataContext = _provider.GetRequiredService<MainViewModel>();
@@ -101,6 +148,7 @@ public partial class App : System.Windows.Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _snapshotCancellation?.Cancel();
         try
         {
             _scope?.Dispose();

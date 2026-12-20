@@ -16,7 +16,11 @@ public static class DependencyInjection
         QuestPDF.Settings.License = LicenseType.Community;
 
         dbPath ??= DefaultDbPath();
-        services.AddDbContext<PosDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
+        services.AddDbContext<PosDbContext>(options =>
+            options.UseSqlite(
+                $"Data Source={dbPath};Default Timeout=30",
+                sqlite => sqlite.CommandTimeout(30))
+                .AddInterceptors(new SqliteDurabilityInterceptor()));
 
         // Persistence
         services.AddScoped<IProductRepository, ProductRepository>();

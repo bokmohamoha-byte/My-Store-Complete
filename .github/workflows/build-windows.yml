@@ -24,9 +24,18 @@ jobs:
       - name: Publish self-contained single-file EXE
         run: dotnet publish src/SupermarketPos.Wpf/SupermarketPos.Wpf.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
 
-      - name: Upload EXE
+      - name: Publish self-contained LAN host
+        run: dotnet publish src/SupermarketPos.LanHost/SupermarketPos.LanHost.csproj -c Release -r win-x64 --self-contained true --output src/SupermarketPos.Wpf/bin/Release/net8.0-windows/win-x64/publish/LanHost
+
+      - name: Package complete application
+        shell: pwsh
+        run: Compress-Archive -Path 'src/SupermarketPos.Wpf/bin/Release/net8.0-windows/win-x64/publish/*' -DestinationPath 'src/SupermarketPos.Wpf/bin/Release/net8.0-windows/win-x64/MyStore-Windows-x64.zip' -Force
+
+      - name: Upload application and package
         uses: actions/upload-artifact@v4
         with:
           name: SupermarketPos-win-x64
-          path: src/SupermarketPos.Wpf/bin/Release/net8.0-windows/win-x64/publish/SupermarketPos.exe
+          path: |
+            src/SupermarketPos.Wpf/bin/Release/net8.0-windows/win-x64/publish/SupermarketPos.exe
+            src/SupermarketPos.Wpf/bin/Release/net8.0-windows/win-x64/MyStore-Windows-x64.zip
           if-no-files-found: error

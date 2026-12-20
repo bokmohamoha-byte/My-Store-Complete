@@ -54,6 +54,7 @@ public sealed class PosDbContext : DbContext
         b.Entity<Sale>(e =>
         {
             e.HasKey(s => s.Id);
+            e.HasIndex(s => s.ClientSaleId).IsUnique().HasFilter("\"ClientSaleId\" IS NOT NULL");
             e.Property(s => s.ReceiptNo).IsRequired().HasMaxLength(32);
             e.HasIndex(s => s.ReceiptNo).IsUnique();
             e.Property(s => s.CashierName).HasMaxLength(100);

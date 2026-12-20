@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SupermarketPos.Application\SupermarketPos.Application.csproj" />
+    <ProjectReference Include="..\SupermarketPos.Domain\SupermarketPos.Domain.csproj" />
+    <ProjectReference Include="..\SupermarketPos.Infrastructure\SupermarketPos.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

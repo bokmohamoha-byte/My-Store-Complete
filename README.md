@@ -2,7 +2,7 @@
 
 A real, object-oriented **point-of-sale** desktop application for a small supermarket — scan products, build a cart, apply discounts, take payment, print a TR-style receipt, and decrement stock — backed by an admin area for products, inventory, sales history and end-of-day reports.
 
-Local-only (SQLite), no internet required. Ships as a single-file Windows `.exe`.
+Runs locally on SQLite without internet, or shares checkout and stock over a trusted local network. Ships as a self-contained Windows `.exe` plus a LAN-host package.
 
 > Built with correctness as the headline requirement: **money is `decimal` everywhere**, VAT (KDV) is extracted from KDV-inclusive shelf prices, and all rounding is 2-decimal *away-from-zero*. The pricing/VAT/discount/change logic is unit-tested.
 
@@ -37,6 +37,9 @@ Local-only (SQLite), no internet required. Ships as a single-file Windows `.exe`
 - **Settings (Admin)** — store name/address (receipt header), language, low-stock threshold, configurable KDV rate list.
 - **i18n** — Turkish (default) + English, switchable at runtime; no hardcoded user-facing strings (all from `.resx`).
 - **Auth & roles** — BCrypt-hashed passwords, Cashier vs Admin gating.
+- **Offline activation** — signed license codes bound to a computer, with up to four computers registered per license.
+- **Shared LAN checkout** — one host owns the authoritative SQLite database; registers load its catalog and submit idempotent sales over HTTP.
+- **LAN standby** — an explicitly configured standby register downloads SQLite snapshots every two minutes and can be promoted after the previous host is shut down.
 - **Keyboard-first register** — `Enter` adds the scanned item, `F2` cash, `F3` card, `F4` clear cart discount.
 
 ---
@@ -115,6 +118,20 @@ It is migrated and seeded automatically (11 categories, ~60 products with mixed 
 
 ---
 
+### Multiple registers on a local network
+
+Extract the complete `MyStore-Windows-x64.zip` package on each register. The host computer runs `LanHost\SupermarketPos.LanHost.exe`; it must remain on and reachable by the other registers. The other computers run `SupermarketPos.exe` as clients. Configure Windows user environment variables before starting each app, then restart it so the variables are loaded.
+
+On the **host**, set `POS_HOST_TOKEN` to a private random value of at least 32 characters. Optionally set `POS_BACKUP_TOKEN` to a different private value for the standby, and set `POS_HOST_URLS` to `http://0.0.0.0:5180` if the default port needs to change. Allow the chosen TCP port through the host computer's firewall for the store's private network only. The host executable uses `%LOCALAPPDATA%\SupermarketPos\pos.db` by default; set `POS_DB_PATH` on the host if a different database path is required.
+
+On each **client**, set `POS_HOST_URL` to the host's LAN address, for example `http://192.168.1.20:5180/`, and set `POS_HOST_TOKEN` to the same value as the host. A standby client additionally sets `POS_BACKUP_TOKEN` to the host's backup token. Its snapshot is saved at `%LOCALAPPDATA%\MyStore\host-backup.db`; the Settings page offers promotion after you confirm the previous host is powered off. Promotion is manual and does not automatically change the other clients' `POS_HOST_URL` values.
+
+This LAN host is intended for a trusted private network, not direct exposure to the internet. This package does not install the host as a Windows service or configure firewall rules automatically.
+
+### Offline license issuing
+
+The activation code is tied to the computer code displayed by the app. Build and run `tools/MyStore.LicenseIssuer` from the source ZIP on a trusted machine, then provide the requested private-key PEM path, private registry JSON path, and computer code. Keep the private key and registry backed up securely; neither belongs in the application package, source ZIP, or public repository. One license registry supports up to four computer activations.
+
 ## Publish to a single `.exe`
 
 ```bash
@@ -129,6 +146,7 @@ Output: `src/SupermarketPos.Wpf/bin/Release/net8.0-windows/win-x64/publish/Super
 (a self-contained, ~70 MB single file — no .NET install required on the target machine). Double-click to run.
 
 Startup and unhandled application errors are written to `%LOCALAPPDATA%\MyStore\startup.log`.
+The Windows build workflow also publishes the self-contained LAN host into the `LanHost` subfolder and creates `MyStore-Windows-x64.zip` containing both the desktop app and host. The WPF publish settings above are unchanged.
 
 ---
 

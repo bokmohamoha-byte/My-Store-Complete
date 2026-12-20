@@ -14,6 +14,12 @@ public sealed class Category
         Rename(name);
     }
 
+    public static Category CreateCatalogSnapshot(int id, string name)
+    {
+        var category = new Category(name) { Id = id };
+        return category;
+    }
+
     public void Rename(string name)
     {
         if (string.IsNullOrWhiteSpace(name))

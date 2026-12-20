@@ -14,6 +14,7 @@ public sealed partial class MainViewModel : ObservableObject
 {
     private readonly IServiceProvider _provider;
     private readonly IAuthService _auth;
+    private readonly bool _isLanClient;
 
     private DashboardViewModel? _dashboard;
     private PosViewModel? _pos;
@@ -21,10 +22,11 @@ public sealed partial class MainViewModel : ObservableObject
     private ReportsViewModel? _reports;
     private SettingsViewModel? _settings;
 
-    public MainViewModel(IServiceProvider provider, IAuthService auth, LoginViewModel login)
+    public MainViewModel(IServiceProvider provider, IAuthService auth, LoginViewModel login, ILanPosClient? lanClient = null)
     {
         _provider = provider;
         _auth = auth;
+        _isLanClient = lanClient is not null;
         Login = login;
         Login.LoggedIn += OnLoggedIn;
         CurrentViewModel = login;
@@ -41,7 +43,7 @@ public sealed partial class MainViewModel : ObservableObject
     private async void OnLoggedIn(User user)
     {
         IsLoggedIn = true;
-        IsAdmin = user.IsAdmin;
+        IsAdmin = user.IsAdmin && !_isLanClient;
         UserDisplay = $"{user.DisplayName} ({user.Role})";
         if (user.IsAdmin) await ShowDashboardAsync();
         else await ShowPosAsync();
@@ -50,7 +52,7 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task ShowDashboardAsync()
     {
-        if (!_auth.CurrentUser?.IsAdmin ?? true) return;
+        if (_isLanClient || !(_auth.CurrentUser?.IsAdmin ?? false)) return;
         _dashboard ??= _provider.GetRequiredService<DashboardViewModel>();
         await _dashboard.RefreshAsync();
         CurrentViewModel = _dashboard;
@@ -69,7 +71,7 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task ShowProductsAsync()
     {
-        if (!_auth.CurrentUser?.IsAdmin ?? true) return;
+        if (_isLanClient || !(_auth.CurrentUser?.IsAdmin ?? false)) return;
         _products ??= _provider.GetRequiredService<ProductsViewModel>();
         await _products.RefreshAsync();
         CurrentViewModel = _products;
@@ -79,7 +81,7 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand]
     private void ShowReports()
     {
-        if (!_auth.CurrentUser?.IsAdmin ?? true) return;
+        if (_isLanClient || !(_auth.CurrentUser?.IsAdmin ?? false)) return;
         _reports ??= _provider.GetRequiredService<ReportsViewModel>();
         CurrentViewModel = _reports;
         ActiveScreen = "reports";
@@ -88,7 +90,7 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task ShowSettingsAsync()
     {
-        if (!_auth.CurrentUser?.IsAdmin ?? true) return;
+        if (_isLanClient || !(_auth.CurrentUser?.IsAdmin ?? false)) return;
         _settings ??= _provider.GetRequiredService<SettingsViewModel>();
         await _settings.LoadAsync();
         CurrentViewModel = _settings;

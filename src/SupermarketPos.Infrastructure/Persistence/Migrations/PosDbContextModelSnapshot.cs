@@ -135,6 +135,9 @@ namespace SupermarketPos.Infrastructure.Persistence.Migrations
                     b.Property<decimal?>("ChangeGiven")
                         .HasColumnType("TEXT");
 
+                    b.Property<Guid?>("ClientSaleId")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("TEXT");
 
@@ -161,6 +164,10 @@ namespace SupermarketPos.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("ReceiptNo")
                         .IsUnique();
+
+                    b.HasIndex("ClientSaleId")
+                        .IsUnique()
+                        .HasFilter("\"ClientSaleId\" IS NOT NULL");
 
                     b.ToTable("Sales");
                 });

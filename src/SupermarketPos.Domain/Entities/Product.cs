@@ -34,6 +34,24 @@ public sealed class Product
         CategoryId = categoryId;
     }
 
+    public static Product CreateCatalogSnapshot(
+        int id,
+        string barcode,
+        string name,
+        decimal unitPrice,
+        decimal vatRate,
+        Unit unit,
+        decimal stockQuantity,
+        int categoryId,
+        string categoryName)
+    {
+        return new Product(barcode, name, unitPrice, vatRate, unit, stockQuantity, categoryId)
+        {
+            Id = id,
+            Category = Category.CreateCatalogSnapshot(categoryId, categoryName)
+        };
+    }
+
     public void DecreaseStock(decimal qty)
     {
         if (qty <= 0) throw new DomainException("Quantity must be positive.");

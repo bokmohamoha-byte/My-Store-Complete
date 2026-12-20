@@ -1,6 +1,9 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
+using System.Net;
+using System.Net.Http;
+using System.Text.Json;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -21,11 +24,15 @@ public sealed partial class PosViewModel : ObservableObject
     private readonly ISaleService _sales;
     private readonly IReceiptService _receipts;
     private readonly IAuthService _auth;
+    private readonly ILanPosClient? _lanClient;
+    private List<Product> _lanProducts = new();
+    private Guid? _pendingClientSaleId;
+    private string? _pendingLanRequestJson;
 
     private readonly Cart _cart = new();
 
     public PosViewModel(IProductRepository products, ICategoryRepository categoryRepo, IBarcodeService barcode,
-                        ISaleService sales, IReceiptService receipts, IAuthService auth)
+                        ISaleService sales, IReceiptService receipts, IAuthService auth, ILanPosClient? lanClient = null)
     {
         _products = products;
         _categoryRepo = categoryRepo;
@@ -33,6 +40,7 @@ public sealed partial class PosViewModel : ObservableObject
         _sales = sales;
         _receipts = receipts;
         _auth = auth;
+        _lanClient = lanClient;
         Recalculate();
     }
 
@@ -47,7 +55,27 @@ public sealed partial class PosViewModel : ObservableObject
     public async Task InitializeAsync()
     {
         if (Categories.Count > 0) return;
-        var cats = await _categoryRepo.GetAllAsync();
+        IReadOnlyList<Category> cats;
+        if (_lanClient is not null)
+        {
+            LanCatalogDto catalog = await _lanClient.GetCatalogAsync();
+            _lanProducts = catalog.Products.Select(product => Product.CreateCatalogSnapshot(
+                product.Id,
+                product.Barcode,
+                product.Name,
+                product.UnitPrice,
+                product.VatRate,
+                product.Unit,
+                product.StockQuantity,
+                product.CategoryId,
+                product.CategoryName)).ToList();
+            cats = catalog.Categories.Select(category => Category.CreateCatalogSnapshot(category.Id, category.Name)).ToArray();
+        }
+        else
+        {
+            cats = await _categoryRepo.GetAllAsync();
+        }
+
         Categories.Clear();
         var i = 0;
         foreach (var c in cats)
@@ -59,7 +87,9 @@ public sealed partial class PosViewModel : ObservableObject
     {
         if (tile is null) return;
         SelectedCategoryId = tile.Category.Id;
-        var items = await _products.GetByCategoryAsync(tile.Category.Id);
+        IReadOnlyList<Product> items = _lanClient is not null
+            ? _lanProducts.Where(product => product.CategoryId == tile.Category.Id).ToArray()
+            : await _products.GetByCategoryAsync(tile.Category.Id);
         SearchResults.Clear();
         foreach (var p in items) SearchResults.Add(p);
         ShowResults = SearchResults.Count > 0;
@@ -99,7 +129,10 @@ public sealed partial class PosViewModel : ObservableObject
         // Variable-measure (weight-embedded) barcode from a scale: add the read weight directly.
         if (_barcode.ParseWeight(input) is { } weighed)
         {
-            var weighedProduct = await _products.GetByPluAsync(weighed.Plu);
+            Product? weighedProduct = _lanClient is not null
+                ? _lanProducts.FirstOrDefault(product =>
+                    product.Barcode.Length == 13 && product.Barcode[0] == '2' && product.Barcode.Substring(2, 5) == weighed.Plu)
+                : await _products.GetByPluAsync(weighed.Plu);
             if (weighedProduct is not null)
             {
                 AddProduct(weighedProduct, weighed.WeightKg);
@@ -109,7 +142,9 @@ public sealed partial class PosViewModel : ObservableObject
             }
         }
 
-        var byBarcode = await _products.GetByBarcodeAsync(input);
+        Product? byBarcode = _lanClient is not null
+            ? _lanProducts.FirstOrDefault(product => product.Barcode == input)
+            : await _products.GetByBarcodeAsync(input);
         if (byBarcode is not null)
         {
             AddProduct(byBarcode);
@@ -118,7 +153,12 @@ public sealed partial class PosViewModel : ObservableObject
             return;
         }
 
-        var matches = await _products.SearchByNameAsync(input);
+        IReadOnlyList<Product> matches = _lanClient is not null
+            ? _lanProducts.Where(product =>
+                    product.Name.Contains(input, StringComparison.OrdinalIgnoreCase) ||
+                    product.Barcode.StartsWith(input, StringComparison.Ordinal))
+                .ToArray()
+            : await _products.SearchByNameAsync(input);
         SearchResults.Clear();
         foreach (var p in matches) SearchResults.Add(p);
 
@@ -238,17 +278,48 @@ public sealed partial class PosViewModel : ObservableObject
                 ? new CashPayment(total, ParseOrThrow(Tendered))
                 : new CardPayment(total);
 
-            var sale = await _sales.CheckoutAsync(_cart, payment, _auth.CurrentUser);
+            Sale sale;
+            byte[]? remoteReceipt = null;
+            if (_lanClient is null)
+            {
+                sale = await _sales.CheckoutAsync(_cart, payment, _auth.CurrentUser);
+            }
+            else
+            {
+                _pendingClientSaleId ??= Guid.NewGuid();
+                LanSaleRequest request = CreateLanSaleRequest(_pendingClientSaleId.Value);
+                string requestJson = JsonSerializer.Serialize(request);
+                if (_pendingLanRequestJson is not null &&
+                    !string.Equals(_pendingLanRequestJson, requestJson, StringComparison.Ordinal))
+                {
+                    throw new SupermarketPos.Domain.Common.DomainException(
+                        "A previous LAN sale has an uncertain result. Restore its cart and tendered amount before retrying.");
+                }
+
+                _pendingLanRequestJson ??= requestJson;
+                LanCheckoutResult result = await _lanClient.CheckoutAsync(request);
+                sale = ToSale(result.Sale);
+                remoteReceipt = result.ReceiptPdf;
+                _pendingClientSaleId = null;
+                _pendingLanRequestJson = null;
+            }
 
             IsPaymentOpen = false;
             Status = LocalizationManager.Instance.Format("Msg_SaleComplete", sale.ReceiptNo);
 
-            await OfferReceiptAsync(sale);
+            await OfferReceiptAsync(sale, remoteReceipt);
 
             _cart.Clear();
             Lines.Clear();
             ClearCartDiscount();
             Recalculate();
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode is HttpStatusCode.BadRequest or HttpStatusCode.Conflict)
+        {
+            _pendingClientSaleId = null;
+            _pendingLanRequestJson = null;
+            MessageBox.Show(ex.Message, LocalizationManager.Instance["Common_Error"],
+                MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         catch (Exception ex)
         {
@@ -257,7 +328,7 @@ public sealed partial class PosViewModel : ObservableObject
         }
     }
 
-    private async Task OfferReceiptAsync(Sale sale)
+    private async Task OfferReceiptAsync(Sale sale, byte[]? remoteReceipt)
     {
         var dialog = new SaveFileDialog
         {
@@ -267,10 +338,68 @@ public sealed partial class PosViewModel : ObservableObject
         };
         if (dialog.ShowDialog() == true)
         {
-            await _receipts.SavePdfAsync(sale, dialog.FileName);
+            if (remoteReceipt is null)
+            {
+                await _receipts.SavePdfAsync(sale, dialog.FileName);
+            }
+            else
+            {
+                await File.WriteAllBytesAsync(dialog.FileName, remoteReceipt);
+            }
+
             try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(dialog.FileName) { UseShellExecute = true }); }
             catch { /* viewer not available */ }
         }
+    }
+
+    private LanSaleRequest CreateLanSaleRequest(Guid clientSaleId) =>
+        new(
+            clientSaleId,
+            _auth.CurrentUser?.DisplayName ?? throw new SupermarketPos.Domain.Common.DomainException("Not signed in."),
+            IsCash ? ParseOrThrow(Tendered) : CurrentGross,
+            IsCash,
+            _cart.Lines.Select(line => new LanSaleLineRequest(
+                line.Product.Barcode,
+                line.Quantity,
+                ToLanDiscount(line.LineDiscount))).ToArray(),
+            ToLanDiscount(_cart.CartDiscount),
+            IncludeReceipt: true);
+
+    private static LanDiscountDto? ToLanDiscount(Discount? discount) =>
+        discount switch
+        {
+            null => null,
+            PercentageDiscount percentage => new LanDiscountDto("percentage", percentage.Rate),
+            FixedAmountDiscount fixedAmount => new LanDiscountDto("fixed", fixedAmount.Amount),
+            _ => throw new SupermarketPos.Domain.Common.DomainException("Unsupported discount type.")
+        };
+
+    private static Sale ToSale(LanSaleResponse response)
+    {
+        Payment payment = response.PaymentMethod == "CASH"
+            ? new CashPayment(response.GrossTotal, response.CashTendered ?? response.AmountPaid)
+            : new CardPayment(response.GrossTotal);
+        List<SaleLine> lines = response.Lines.Select(line => new SaleLine(
+            line.ProductId,
+            line.Barcode,
+            line.Name,
+            line.UnitPrice,
+            line.VatRate,
+            line.Quantity,
+            line.DiscountDescription,
+            line.LineGross)).ToList();
+
+        return new Sale(
+            response.ReceiptNo,
+            response.CashierId,
+            response.CashierName,
+            lines,
+            response.GrossTotal,
+            response.NetTotal,
+            response.VatTotal,
+            payment,
+            response.CreatedAt,
+            response.ClientSaleId);
     }
 
     // ---------- recompute ----------
